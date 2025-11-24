@@ -68,7 +68,7 @@ const Landing = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white overflow-hidden relative">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white overflow-hidden relative">
       {/* Animated background gradient */}
       <div 
         className="absolute inset-0 opacity-30 pointer-events-none"
@@ -79,9 +79,9 @@ const Landing = () => {
       />
       
       {/* Additional gradient layers for depth */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-indigo-900/20 to-purple-900/20 pointer-events-none" />
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none animate-pulse" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none animate-pulse" style={{ animationDelay: '1s' }} />
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-950/50 via-indigo-950/30 to-purple-950/20 pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none animate-pulse" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none animate-pulse" style={{ animationDelay: '1s' }} />
 
       {/* Floating particles effect */}
       <div className="absolute inset-0 overflow-hidden">
@@ -165,12 +165,12 @@ const Landing = () => {
               return (
                 <div
                   key={i}
-                  className="p-6 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 hover:bg-white/10 transition-all duration-300 hover:scale-105"
+                  className="p-6 bg-slate-800/30 backdrop-blur-xl rounded-2xl border border-slate-700/50 hover:bg-slate-800/50 hover:border-cyan-500/30 transition-all duration-500 hover:scale-105 glow-effect"
                   style={{ animationDelay: `${i * 0.1}s` }}
                 >
                   <Icon className="w-8 h-8 text-cyan-400 mx-auto mb-3" />
-                  <div className="text-3xl font-bold mb-1">{stat.value}</div>
-                  <div className="text-sm text-blue-200">{stat.label}</div>
+                  <div className="text-3xl font-bold mb-1 bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">{stat.value}</div>
+                  <div className="text-sm text-slate-400">{stat.label}</div>
                 </div>
               );
             })}
@@ -207,17 +207,16 @@ const Landing = () => {
               return (
                 <div
                   key={i}
-                  className="group relative p-6 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 hover:border-white/30 transition-all duration-500 hover:scale-105 cursor-pointer overflow-hidden"
+                  className="group relative p-6 bg-slate-800/30 backdrop-blur-xl rounded-2xl border border-slate-700/50 hover:border-cyan-500/30 transition-all duration-500 hover:scale-105 cursor-pointer overflow-hidden glow-effect"
                   onClick={() => navigate(`/workspace/${deptSlug}`)}
                   style={{ animationDelay: `${i * 0.05}s` }}
                 >
-                  <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${dept.color} flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
+                  <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${dept.color} flex items-center justify-center mb-4 shadow-lg shadow-cyan-500/20 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500`}>
                     <Icon className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="text-lg font-semibold mb-2 group-hover:text-cyan-300 transition-colors">{dept.name}</h3>
-                  <p className="text-sm text-blue-300 group-hover:text-blue-200 transition-colors">Explore tools</p>
-                  <div className="absolute inset-0 bg-gradient-to-br from-blue-500/0 to-indigo-500/0 group-hover:from-blue-500/10 group-hover:to-indigo-500/10 rounded-2xl transition-all duration-500" />
-                  <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500" />
+                  <h3 className="text-lg font-semibold mb-2 text-white group-hover:text-cyan-300 transition-colors">{dept.name}</h3>
+                  <p className="text-sm text-slate-400 group-hover:text-cyan-400 transition-colors">Explore tools</p>
+                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/0 to-indigo-500/0 group-hover:from-cyan-500/10 group-hover:to-indigo-500/10 rounded-2xl transition-all duration-500" />
                 </div>
               );
             })}
@@ -234,38 +233,38 @@ const Landing = () => {
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-6">
             {[
               {
                 icon: Zap,
                 title: 'Lightning Fast',
                 description: 'AI-powered tools that work at the speed of thought, delivering results in seconds.',
-                color: 'from-yellow-400 to-orange-500'
+                color: 'from-amber-400 via-yellow-500 to-orange-500'
               },
               {
                 icon: Shield,
                 title: 'Enterprise Secure',
                 description: 'Bank-level security with end-to-end encryption and compliance with industry standards.',
-                color: 'from-green-400 to-emerald-500'
+                color: 'from-emerald-400 via-green-500 to-teal-500'
               },
               {
                 icon: TrendingUp,
                 title: 'Always Improving',
                 description: 'Continuously updated with the latest AI models and features based on user feedback.',
-                color: 'from-blue-400 to-cyan-500'
+                color: 'from-cyan-400 via-blue-500 to-indigo-500'
               },
             ].map((benefit, i) => {
               const Icon = benefit.icon;
               return (
                 <div
                   key={i}
-                  className="p-8 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 hover:bg-white/10 transition-all duration-300 hover:scale-105"
+                  className="p-8 bg-slate-800/30 backdrop-blur-xl rounded-2xl border border-slate-700/50 hover:bg-slate-800/50 hover:border-cyan-500/30 transition-all duration-500 hover:scale-105 glow-effect"
                 >
-                  <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${benefit.color} flex items-center justify-center mb-6`}>
+                  <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${benefit.color} flex items-center justify-center mb-6 shadow-lg`}>
                     <Icon className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold mb-4">{benefit.title}</h3>
-                  <p className="text-blue-200 leading-relaxed">{benefit.description}</p>
+                  <h3 className="text-2xl font-bold mb-4 text-white">{benefit.title}</h3>
+                  <p className="text-slate-400 leading-relaxed">{benefit.description}</p>
                 </div>
               );
             })}
@@ -276,7 +275,7 @@ const Landing = () => {
       {/* CTA Section */}
       <div data-section="cta" className="relative z-10 py-32 px-6">
         <div className="max-w-4xl mx-auto text-center">
-          <div className={`p-12 bg-gradient-to-br from-blue-600/20 to-indigo-600/20 backdrop-blur-md rounded-3xl border border-white/20 transition-all duration-1000 ${visibleSections.has('cta') ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
+          <div className={`p-12 bg-gradient-to-br from-cyan-500/10 via-indigo-500/10 to-purple-500/10 backdrop-blur-xl rounded-3xl border border-slate-700/50 transition-all duration-1000 ${visibleSections.has('cta') ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
               Ready to Transform Your Workflow?
             </h2>
@@ -294,8 +293,8 @@ const Landing = () => {
       </div>
 
       {/* Footer */}
-      <div className="relative z-10 py-12 px-6 border-t border-white/10">
-        <div className="max-w-6xl mx-auto text-center text-blue-300">
+      <div className="relative z-10 py-12 px-6 border-t border-slate-700/50">
+        <div className="max-w-6xl mx-auto text-center text-slate-400">
           <p>© 2024 MNC AI Workspace. Built with ❤️ for modern enterprises.</p>
         </div>
       </div>

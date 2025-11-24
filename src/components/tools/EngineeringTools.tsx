@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Code, Zap, Shield, FileText, Database, GitBranch, TestTube, Server, Cloud, Lock } from 'lucide-react';
 import { ToolLayout } from './shared/ToolLayout';
 import { Button } from './shared/Button';

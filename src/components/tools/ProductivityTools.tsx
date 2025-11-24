@@ -25,7 +25,7 @@ export const TaskManager = () => {
   return (
     <ToolLayout title="Task Manager" description="Intelligent task management and prioritization" icon={CheckSquare}>
       <div className="space-y-4">
-        <div className="flex gap-2">
+        <div className="flex gap-3">
           <Input
             value={newTask}
             onChange={(e) => setNewTask(e.target.value)}
@@ -36,22 +36,22 @@ export const TaskManager = () => {
           <select
             value={priority}
             onChange={(e) => setPriority(e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-lg"
+            className="px-4 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 transition-all"
           >
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
+            <option value="low" className="bg-slate-800">Low</option>
+            <option value="medium" className="bg-slate-800">Medium</option>
+            <option value="high" className="bg-slate-800">High</option>
           </select>
           <Button onClick={addTask}>Add Task</Button>
         </div>
         <div className="space-y-2">
           {tasks.length === 0 ? (
-            <p className="text-gray-500 text-center py-8">No tasks yet. Add one above!</p>
+            <p className="text-slate-500 text-center py-12">No tasks yet. Add one above!</p>
           ) : (
             tasks.map((task, index) => (
-              <div key={index} className="flex items-center justify-between p-3 bg-white border border-gray-200 rounded-lg">
-                <span className="flex-1">{task}</span>
-                <Button variant="outline" onClick={() => removeTask(index)} className="ml-2">
+              <div key={index} className="flex items-center justify-between p-4 bg-slate-800/30 border border-slate-700/50 rounded-xl hover:bg-slate-800/50 transition-all">
+                <span className="flex-1 text-slate-200">{task}</span>
+                <Button variant="outline" onClick={() => removeTask(index)} className="ml-3">
                   Complete
                 </Button>
               </div>
@@ -152,9 +152,9 @@ export const TimeTracker = () => {
     <ToolLayout title="Time Tracker" description="Track and analyze time usage patterns" icon={Clock}>
       <div className="space-y-4">
         <Input label="Task Name" value={currentTask} onChange={(e) => setCurrentTask(e.target.value)} placeholder="What are you working on?" />
-        <div className="text-center py-6 bg-gray-50 rounded-lg">
-          <div className="text-4xl font-mono font-bold text-primary-600">{formatTime(timer)}</div>
-          <div className="flex gap-2 justify-center mt-4">
+        <div className="text-center py-8 bg-slate-900/50 rounded-2xl border border-slate-700/50">
+          <div className="text-5xl font-mono font-bold bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent mb-2">{formatTime(timer)}</div>
+          <div className="flex gap-3 justify-center mt-6">
             <Button onClick={() => setIsRunning(!isRunning)} variant={isRunning ? 'secondary' : 'primary'}>
               {isRunning ? 'Pause' : 'Start'}
             </Button>
@@ -164,11 +164,11 @@ export const TimeTracker = () => {
         </div>
         {tasks.length > 0 && (
           <div className="space-y-2">
-            <h4 className="font-semibold">Tracked Tasks:</h4>
+            <h4 className="font-semibold text-slate-300 mb-3">Tracked Tasks:</h4>
             {tasks.map((task, i) => (
-              <div key={i} className="flex justify-between p-2 bg-white border rounded">
-                <span>{task.name}</span>
-                <span className="font-mono">{formatTime(task.time)}</span>
+              <div key={i} className="flex justify-between p-3 bg-slate-800/30 border border-slate-700/50 rounded-xl">
+                <span className="text-slate-200">{task.name}</span>
+                <span className="font-mono text-cyan-400">{formatTime(task.time)}</span>
               </div>
             ))}
           </div>
@@ -202,11 +202,11 @@ export const GoalSetter = () => {
             <Input value={newMilestone} onChange={(e) => setNewMilestone(e.target.value)} placeholder="Add milestone..." onKeyPress={(e) => e.key === 'Enter' && addMilestone()} />
             <Button onClick={addMilestone}>Add</Button>
           </div>
-          <div className="space-y-1">
+          <div className="space-y-2">
             {milestones.map((m, i) => (
-              <div key={i} className="p-2 bg-gray-50 rounded flex items-center justify-between">
-                <span>{m}</span>
-                <input type="checkbox" className="w-4 h-4" />
+              <div key={i} className="p-3 bg-slate-800/30 border border-slate-700/50 rounded-xl flex items-center justify-between hover:bg-slate-800/50 transition-all">
+                <span className="text-slate-200">{m}</span>
+                <input type="checkbox" className="w-4 h-4 accent-cyan-500" />
               </div>
             ))}
           </div>
@@ -299,14 +299,14 @@ export const TeamCollaborator = () => {
   return (
     <ToolLayout title="Team Collaborator" description="Enhance team collaboration and communication" icon={Users}>
       <div className="space-y-4">
-        <div className="h-64 border border-gray-200 rounded-lg p-4 overflow-y-auto bg-gray-50">
+        <div className="h-64 border border-slate-700/50 rounded-xl p-4 overflow-y-auto bg-slate-900/30">
           {messages.length === 0 ? (
-            <p className="text-gray-500 text-center">No messages yet. Start the conversation!</p>
+            <p className="text-slate-500 text-center py-12">No messages yet. Start the conversation!</p>
           ) : (
             messages.map((msg, i) => (
               <div key={i} className="mb-3">
-                <div className="text-xs text-gray-500 mb-1">{msg.time}</div>
-                <div className="bg-white p-2 rounded-lg border">{msg.text}</div>
+                <div className="text-xs text-slate-500 mb-1">{msg.time}</div>
+                <div className="bg-slate-800/50 p-3 rounded-xl border border-slate-700/50 text-slate-200">{msg.text}</div>
               </div>
             ))
           )}
